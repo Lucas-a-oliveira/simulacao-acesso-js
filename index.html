@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulação de Acesso</title>
+    <style>
+      body {
+         font-family: Arial, Helvetica, sans-serif;
+         max-width: 500px;
+         margin: 60px auto;
+         padding: 0 20px;
+         background-color: #ede1dc;
+      }
+
+      h1 {
+         font-size: 22px;
+         color: #261D16;
+         margin-bottom: 4px;
+      }
+
+      .formula {
+         font-family: monospace;
+         font-size: 13px;
+         background: #261d16;
+         color: #5e8324;
+         padding: 8px 12px;
+         border-radius: 6px;
+         margin-bottom: 24px;
+      }
+
+      .card {
+         background: #fef5ef;
+         border-radius: 10px;
+         padding: 24px;
+         box-shadow: 0 2px 8px #261d168e;
+      }
+
+      .opcao {
+         display: flex;
+         align-items: center;
+         gap: 12px;
+         padding: 12px;
+         border: 1px solid #e2d1c8;
+         border-radius: 8px;
+         margin-bottom: 10px;
+         cursor: pointer;
+         transition: background 0.2s;
+      }
+
+      .opcao:hover {
+         background: #ede1dc;
+      }
+
+      .opcao input[type="checkbox"] {
+         width: 20px;
+         height: 20px;
+         cursor: pointer;
+         accent-color: #5e8324;
+      }
+
+      .opcao label {
+         font-size: 15px;
+         color: #261d16;
+         cursor: pointer;
+         flex: 1;
+      }
+
+      .opcao span {
+         font-family: monospace;
+         font-size: 12px;
+         color: gray;
+      }
+
+      button {
+         width: 100%;
+         padding: 14px;
+         margin-top: 16px;
+         background-color: #261d16;
+         color: #fffaf7;
+         border: none;
+         border-radius: 8px;
+         font-size: 16px;
+         cursor: pointer;
+         transition: background 0.2s;
+      }
+
+      button:hover {
+         background-color: #5f8324c6;
+      }
+
+      #resultado {
+         margin-top: 16px;
+         padding: 16px;
+         border-radius: 8px;
+         font-size: 16px;
+         font-weight: bold;
+         text-align: center;
+         display: none;
+      }
+
+      .permitido {
+         background-color: #7f8f65;
+         color: #3e5518;
+         border: 1px solid #7f8f65;
+      }
+
+      .negado {
+         background-color: #b4726d;
+         color: #68140f;
+         border: 1px solid #e29d98;
+      }
+
+      #avaliacao {
+         margin-top: 16px;
+         background: #261D16;
+         color: gray;
+         font-family: monospace;
+         font-size: 13px;
+         padding: 14px;
+         border-radius: 8px;
+         line-height: 2;
+         display: none;
+      }
+
+      #avaliacao .destaque {
+         color: #5e8324;
+         font-weight: bold;
+      }
+    </style>
+</head>
+<body>
+    <h1>Controle de Acesso</h1>
+    <div class="formula">Usuário logado E Tem permissão OU é admin</div>
+
+    <div class="card">
+
+    <!-- Checkbox 1 -->
+     <div class="opcao">
+        <input type="checkbox" id="logado">
+        <label for="logado">Usuário logado</label>
+        <span>usuario_logado</span>
+     </div>
+
+    <!-- Checkbox 2 -->
+     <div class="opcao">
+        <input type="checkbox" id="permissao">
+        <label for="permissao">Tem permissão</label>
+        <span>tem_permissao</span>
+     </div>
+
+    <!-- Checkbox 3 -->
+     <div class="opcao">
+        <input type="checkbox" id="admin">
+        <label for="admin">É admin</label>
+        <span>eh_admin</span>
+     </div>
+
+    <!-- Botão -->
+     <button id="btnVerificar">Verificar Acesso</button>
+
+    <!-- Resultado -->
+     <div id="resultado"></div>
+
+    <!-- Avaliação -->
+     <div id="avaliacao"></div>
+    </div>
+
+    <script>
+      /* Lógica da verificação:
+      Três checkboxes serão lidas pelo script, e ao serem marcadas elas retornam true
+      quando desmarcadas retornam false. Então, será aplicado a fórmula:
+      (usuario_logado && tem_permissao) || eh_admin
+      Assim, o resultado será exibido na div de resultado, enquanto a avaliação em sua div 
+      correspondente.
+      */
+
+      // addEventListener para o botão, onde o software só realiza a verificação quando o usuário clicar no botão
+      document.getElementById("btnVerificar").addEventListener("click", function() {
+      
+      // Leitura das três checkboxes com DOM (Document Object Model)
+      // .checked retorna true se marcado e false se desmarcado
+      const usuario_logado = document.getElementById("logado").checked;
+      const tem_permissao = document.getElementById("permissao").checked;
+      const eh_admin = document.getElementById("admin").checked;
+
+      // Aplicando o &&
+      const logado_com_permissao = usuario_logado && tem_permissao;
+
+      // Aplicando o ||
+      const acesso_liberado = logado_com_permissao || eh_admin;
+
+      // Agora seleciona-se a div de resultado e avaliação para que sejam exibidos
+      const divResultado = document.getElementById("resultado");
+      const divAvaliacao = document.getElementById("avaliacao");
+
+      // Exibição do resultado
+      divResultado.style.display = "block"; // Torna a div visível
+
+      if (acesso_liberado) {
+         divResultado.textContent = "Acesso Permitido!";
+         divResultado.className = "permitido";
+      } else {
+         divResultado.textContent = "Acesso negado.";
+         divResultado.className = "negado";
+      }
+
+      // Exibição da avaliação
+      divAvaliacao.style.display = "block"; // Mesmo de acima, torna visível
+      divAvaliacao.innerHTML = 
+      "usuario_logado = " + usuario_logado + "<br>" +
+      "tem_permissao = " + tem_permissao + "<br>" +
+      "eh_admin = " + eh_admin + "<br>" +
+      "----------------------<br>" +
+      "usuario_logado <span class='destaque'>&&</span> tem_permissao -> " + logado_com_permissao + "<br>" +
+      "( " + logado_com_permissao + " ) <span class = 'destaque'>||</span> eh_admin -> <span class= 'destaque'>" + acesso_liberado + "</span>";
+      })
+    </script>
+</body>
+</html>
